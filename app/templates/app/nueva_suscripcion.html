@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Suscripción</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Añadir Nueva Suscripción</h4>
+                    </div>
+                    <div class="card-body">
+                        
+                        <form method="post">
+                            
+                            {% csrf_token %}
+                            
+                            {{ form.as_p }}
+                            
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    Guardar Suscripción
+                                </button>
+                            </div>
+
+                        </form>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-5 mb-5">
+        <h3 class="text-center mb-4">Mis suscripciones</h3>
+        
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table table-hover table-striped bg-white mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Servicio</th>
+                        <th>Ciclo</th>
+                        <th>Fecha Inicio</th>
+                        <th>Coste</th>
+                        <th>Editar</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sub in suscripciones %}
+                    <tr>
+                        <td class="fw-bold">{{ sub.nombre }}</td>
+                        
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                {{ sub.get_ciclo_facturacion_display }}
+                            </span>
+                        </td>
+                        
+                        <td>{{ sub.fecha_inicio|date:"d M Y" }}</td>
+                        
+                        <td class="text-danger fw-bold">
+                            -{{ sub.coste }}€
+                        </td>
+                         <td>
+                            <a href="{% url 'editar_suscripcion' pk=sub.pk %}" class="btn btn-sm btn-warning">
+                               Editar
+                             </a>
+                        </td>
+                        <td>
+                            <a href="{% url 'eliminar_suscripcion' pk=sub.pk %}" class="btn btn-sm btn-danger">
+                               Eliminar
+                             </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center p-4">
+                            Aún no has añadido ninguna suscripción.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <section class="bg-primary text-white py-4 mb-5 text-center shadow">
+    <div class="container">
+        <h2 class="fw-light">Gasto Mensual Estimado</h2>
+        <h1 class="display-3 fw-bold">
+            {{ total_mensual |floatformat:2 }}€
+        </h1>
+        <p class="lead text-white-50">Esto es lo que sale de tu bolsillo cada mes</p>
+    </div>
+</section>
+</body>
+</html>
